@@ -1,0 +1,241 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f6fc;
+    color: #522b05;
+    line-height: 1.6;
+    margin: 0;
+    scroll-behavior: smooth;
+}
+
+.site-header {
+    background-color: #522b05;
+    color: white;
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    color: white;
+    font-size: 1.3rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 0.8rem;
+    border-radius: 0.3rem;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+nav a:hover {
+    background-color: #4379ad;
+    transform: translateY(-0.15rem);
+}
+
+.hero {
+    min-height: 60vh;
+    padding: 3rem 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.hero-text {
+    max-width: 38rem;
+    animation: slide-in 1s ease-out;
+}
+
+.small-title {
+    color: #4379ad;
+    font-weight: bold;
+    letter-spacing: 0.1rem;
+}
+
+.hero h1 {
+    color: #522b05;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin-bottom: 0.3rem;
+}
+
+.animated-text {
+    color: #4379ad;
+    animation: change-color 3s infinite alternate;
+}
+
+.profile-image {
+    width: min(35vw, 16rem);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 0.4rem solid white;
+    box-shadow: 0 0.3rem 1rem #b9c8d8;
+}
+
+.button,
+button {
+    display: inline-block;
+    background-color: #522b05;
+    color: white;
+    padding: 0.7rem 1rem;
+    border: none;
+    border-radius: 0.4rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.button:hover,
+button:hover {
+    background-color: #4379ad;
+    transform: scale(1.05);
+}
+
+.content-section {
+    background-color: white;
+    margin: 2rem auto;
+    padding: 2rem;
+    width: 80%;
+    max-width: 60rem;
+    border-radius: 0.6rem;
+    box-shadow: 0 0.2rem 0.7rem #d5dfeb;
+}
+
+.content-section h2 {
+    color: #522b05;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.card {
+    background-color: #e8f0f8;
+    padding: 1.2rem;
+    border-radius: 0.5rem;
+    border: 1px solid #c9d8e8;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-0.3rem);
+    box-shadow: 0 0.4rem 0.8rem #b9c8d8;
+}
+
+.card h3 {
+    color: #522b05;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-width: 30rem;
+}
+
+input,
+textarea {
+    font: inherit;
+    padding: 0.7rem;
+    border: 1px solid #9aadc2;
+    border-radius: 0.3rem;
+}
+
+textarea {
+    min-height: 7rem;
+}
+
+button {
+    align-self: flex-start;
+    margin-top: 0.5rem;
+}
+
+footer {
+    background-color: #522b05;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+}
+
+footer a {
+    color: white;
+}
+
+/* Animations */
+@keyframes slide-in {
+    from {
+        opacity: 0;
+        transform: translateX(-2rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes change-color {
+    from {
+        color: #4379ad;
+    }
+    to {
+        color: #b34a65;
+    }
+}
+
+/* Tablet layout */
+@media (max-width: 700px) {
+    .hero {
+        padding: 2rem 6%;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content-section {
+        width: 85%;
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 500px) {
+    .site-header {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profile-image {
+        width: 10rem;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .content-section {
+        width: 82%;
+        padding: 1.2rem;
+    }
+}
